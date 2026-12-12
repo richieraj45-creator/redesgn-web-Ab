@@ -1,132 +1,227 @@
 {
+  "buildCommand": "yarn build",
+  "outputDirectory": "build",
   "routes": [
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/admin(/.*)?$",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "continue": true
+    },
     {
       "handle": "filesystem"
     },
     {
       "src": "^/about-us/?$",
-      "headers": { "Location": "/about" },
+      "headers": {
+        "Location": "/about"
+      },
       "status": 301
     },
     {
       "src": "^/best-shopping-mall-in-assam/?$",
-      "headers": { "Location": "/about" },
+      "headers": {
+        "Location": "/about"
+      },
       "status": 301
     },
     {
       "src": "^/product-category/womens/?$",
-      "headers": { "Location": "/collections/womens" },
+      "headers": {
+        "Location": "/collections/womens"
+      },
       "status": 301
     },
     {
       "src": "^/product-category/mens/?$",
-      "headers": { "Location": "/collections/mens" },
+      "headers": {
+        "Location": "/collections/mens"
+      },
       "status": 301
     },
     {
       "src": "^/product-category/kids/?$",
-      "headers": { "Location": "/collections" },
+      "headers": {
+        "Location": "/collections"
+      },
       "status": 301
     },
     {
       "src": "^/sarees/?$",
-      "headers": { "Location": "/collections/sarees" },
+      "headers": {
+        "Location": "/collections/sarees"
+      },
       "status": 301
     },
     {
       "src": "^/mens-clothing-store-dhekiajuli/?$",
-      "headers": { "Location": "/collections/mens" },
+      "headers": {
+        "Location": "/collections/mens"
+      },
       "status": 301
     },
     {
       "src": "^/mens/?$",
-      "headers": { "Location": "/collections/mens" },
+      "headers": {
+        "Location": "/collections/mens"
+      },
       "status": 301
     },
     {
       "src": "^/girls/?$",
-      "headers": { "Location": "/collections/girls" },
+      "headers": {
+        "Location": "/collections/girls"
+      },
       "status": 301
     },
     {
       "src": "^/boys/?$",
-      "headers": { "Location": "/collections/boys" },
+      "headers": {
+        "Location": "/collections/boys"
+      },
       "status": 301
     },
     {
       "src": "^/toys-school/?$",
-      "headers": { "Location": "/collections/toys-school" },
+      "headers": {
+        "Location": "/collections/toys-school"
+      },
       "status": 301
     },
     {
       "src": "^/toy-shop-in-dhekiajuli/?$",
-      "headers": { "Location": "/collections/toys-school" },
+      "headers": {
+        "Location": "/collections/toys-school"
+      },
       "status": 301
     },
     {
       "src": "^/footwear/?$",
-      "headers": { "Location": "/collections/footwear" },
+      "headers": {
+        "Location": "/collections/footwear"
+      },
       "status": 301
     },
     {
       "src": "^/home-improvements/?$",
-      "headers": { "Location": "/collections/home-improvements" },
+      "headers": {
+        "Location": "/collections/home-improvements"
+      },
       "status": 301
     },
     {
       "src": "^/infants/?$",
-      "headers": { "Location": "/collections/infants" },
+      "headers": {
+        "Location": "/collections/infants"
+      },
       "status": 301
     },
     {
       "src": "^/travel-gear/?$",
-      "headers": { "Location": "/collections/travel-gear" },
+      "headers": {
+        "Location": "/collections/travel-gear"
+      },
       "status": 301
     },
     {
       "src": "^/traditional-wear-in-dhekiajuli/?$",
-      "headers": { "Location": "/collections/traditional-wear" },
+      "headers": {
+        "Location": "/collections/traditional-wear"
+      },
       "status": 301
     },
     {
       "src": "^/products/?$",
-      "headers": { "Location": "/collections" },
+      "headers": {
+        "Location": "/collections"
+      },
       "status": 301
     },
     {
       "src": "^/blog/?$",
-      "headers": { "Location": "/blogs" },
+      "headers": {
+        "Location": "/blogs"
+      },
       "status": 301
     },
     {
       "src": "^/product/mens-jeans-4/?$",
-      "headers": { "Location": "/collections/mens" },
+      "headers": {
+        "Location": "/collections/mens"
+      },
       "status": 301
     },
     {
       "src": "^/product/boys-t-shirt-sleeveless/?$",
-      "headers": { "Location": "/collections/boys" },
+      "headers": {
+        "Location": "/collections/boys"
+      },
       "status": 301
     },
     {
       "src": "^/product/mens-t-shirt-polo-9/?$",
-      "headers": { "Location": "/collections/mens" },
+      "headers": {
+        "Location": "/collections/mens"
+      },
       "status": 301
     },
     {
       "src": "^/product/mens-t-shirt-polo-8/?$",
-      "headers": { "Location": "/collections/mens" },
+      "headers": {
+        "Location": "/collections/mens"
+      },
       "status": 301
     },
     {
       "src": "^/product/womens-salwarsuit/?$",
-      "headers": { "Location": "/collections/traditional-wear" },
+      "headers": {
+        "Location": "/collections/traditional-wear"
+      },
       "status": 301
     },
     {
       "src": "^/product/boys-half-pant/?$",
-      "headers": { "Location": "/collections/boys" },
+      "headers": {
+        "Location": "/collections/boys"
+      },
       "status": 301
+    },
+    {
+      "src": "^/(winter-ethnic-wear-guide-askaran-binjraj|why-askaran-binjraj-is-one-of-the-best-shopping-malls-in-assam|why-askaran-binjraj-is-dhekiajulis-favourite-family-shopping-destination)/?$",
+      "headers": {
+        "Location": "/blogs/$1"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/(collections|blogs)/([a-z0-9-]+)/?$",
+      "dest": "/$1/$2/index.html"
+    },
+    {
+      "src": "^/(collections|blogs|about|careers|contact|cultures-events|exchange-policy|shipping-policy|terms-conditions|disclaimer)/?$",
+      "dest": "/$1/index.html"
+    },
+    {
+      "src": "^/$",
+      "dest": "/index.html"
+    },
+    {
+      "src": "^/admin(/.*)?$",
+      "dest": "/index.html"
     },
     {
       "src": "/old-page/?$",
@@ -134,7 +229,8 @@
     },
     {
       "src": "/(.*)",
-      "dest": "/index.html"
+      "status": 404,
+      "dest": "/404.html"
     }
   ]
 }

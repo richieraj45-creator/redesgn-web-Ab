@@ -24,7 +24,15 @@ import Contact from "@/pages/Contact";
 import CultureEvents from "@/pages/CultureEvents";
 import Blogs, { BlogPostPage } from "@/pages/Blogs";
 import { BLOG_POSTS, getBlogPost } from "@/data/blogPosts";
-import { CATEGORIES } from "@/data/siteData";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  absoluteUrl,
+  canonicalFor,
+  getPageSEO,
+  normalizePath,
+} from "@/seo/pageSeo";
+import { buildPageJsonLd } from "@/seo/jsonLd";
 import PolicyPage from "@/pages/PolicyPage";
 
 // Admin components
@@ -43,8 +51,6 @@ const BlogRoute = () => {
 
 const BlogsPage = () => <Blogs />;
 
-const SITE_ORIGIN = "https://askaranbinjraj.com";
-
 const setMetaContent = (attribute, name, content) => {
   let element = document.head.querySelector("meta[" + attribute + "=\"" + name + "\"]");
   if (!element) {
@@ -53,6 +59,10 @@ const setMetaContent = (attribute, name, content) => {
     document.head.appendChild(element);
   }
   element.setAttribute("content", content);
+};
+
+const removeMeta = (attribute, name) => {
+  document.head.querySelector("meta[" + attribute + "=\"" + name + "\"]")?.remove();
 };
 
 const setCanonicalUrl = (url) => {
@@ -69,87 +79,85 @@ const removeCanonicalUrl = () => {
   document.head.querySelector("link[rel=\"canonical\"]")?.remove();
 };
 
-const makeDescription = (value) => {
-  const clean = value.replace(/\s+/g, " ").trim();
-  if (clean.length <= 155) return clean;
-  return clean.slice(0, 152).replace(/\s+\S*$/, "") + "...";
+const setPageJsonLd = (data) => {
+  let element = document.getElementById("page-jsonld");
+  if (!data) {
+    element?.remove();
+    return;
+  }
+  if (!element) {
+    element = document.createElement("script");
+    element.type = "application/ld+json";
+    element.id = "page-jsonld";
+    document.head.appendChild(element);
+  }
+  element.textContent = JSON.stringify(data);
 };
 
-const getPageSEO = (pathname) => {
-  const path = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
-  if (path === "/") {
-    return { title: "Shopping Mall in Dhekiajuli, Assam | Askaran Binjraj", description: "Explore fashion, Assam silk, sarees, footwear, beauty, travel and home essentials at Askaran Binjraj in Dhekiajuli, Assam. Visit us or shop online." };
-  }
-  if (path === "/collections") {
-    return { title: "Clothing, Travel & Home Collections | Askaran Binjraj", description: "Browse clothing, traditional wear, footwear, travel, home and family essentials at Askaran Binjraj in Dhekiajuli, Assam. Find your next favourite in store or online." };
-  }
-  if (path.startsWith("/collections/")) {
-    const slug = path.slice("/collections/".length);
-    const category = CATEGORIES.find((item) => item.slug === slug);
-    if (!category) return null;
-    const categoryName = category.slug === "womens" ? "Women’s Fashion" : category.slug === "mens" ? "Men’s Clothing" : category.name;
-    const description = makeDescription((category.intro?.[0] || "Explore the " + categoryName + " collection.") + " Visit Askaran Binjraj in Dhekiajuli, Assam.");
-    return { title: categoryName + " in Dhekiajuli, Assam | Askaran Binjraj", description };
-  }
-  if (path === "/about") {
-    return { title: "Our Story | Askaran Binjraj, Dhekiajuli", description: "Discover Askaran Binjraj’s family retail story since 1880, six generations, and a shopping destination for fashion, heritage and everyday needs in Dhekiajuli, Assam." };
-  }
-  if (path === "/careers") {
-    return { title: "Careers | Askaran Binjraj, Dhekiajuli", description: "Explore retail, digital, people, finance, inventory and buying career opportunities at Askaran Binjraj in Dhekiajuli, Assam." };
-  }
-  if (path === "/contact") {
-    return { title: "Visit & Contact | Askaran Binjraj, Dhekiajuli", description: "Plan a visit to Askaran Binjraj Shopping Mall at NH-15, Ward No. 7, Dhekiajuli, Sonitpur, Assam. Open daily from 10:00 AM to 10:00 PM." };
-  }
-  if (path === "/cultures-events") {
-    return { title: "Culture & Events | Askaran Binjraj, Assam", description: "Discover culture, celebrations and community events at Askaran Binjraj in Dhekiajuli, Assam." };
-  }
-  if (path === "/blogs") {
-    return { title: "Style Guides & Stories | Askaran Binjraj", description: "Read style guides, heritage stories and family shopping inspiration from Askaran Binjraj in Dhekiajuli, Assam." };
-  }
-  if (path.startsWith("/blogs/")) {
-    const post = getBlogPost(path.slice("/blogs/".length));
-    return post ? { title: post.title + " | Askaran Binjraj", description: post.excerpt } : null;
-  }
-  const policies = {
-    "/exchange-policy": { title: "Exchange Policy | Askaran Binjraj", description: "Review the exchange policy for products purchased at Askaran Binjraj Shopping Mall in Dhekiajuli, Assam." },
-    "/shipping-policy": { title: "Shipping Policy | Askaran Binjraj", description: "Review the shipping policy and delivery information for Askaran Binjraj online orders." },
-    "/terms-conditions": { title: "Terms & Conditions | Askaran Binjraj", description: "Read the terms and conditions for using the Askaran Binjraj website and online services." },
-    "/disclaimer": { title: "Disclaimer | Askaran Binjraj", description: "Read the website and product information disclaimer for Askaran Binjraj." },
-  };
-  return policies[path] || null;
-};
+// Preview deployments on *.vercel.app must never compete with the real domain.
+const isPreviewHost = () => /\.vercel\.app$/i.test(window.location.hostname);
 
 const PageSEO = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const path = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+    const path = normalizePath(pathname);
     const isAdmin = path.startsWith("/admin");
     const page = isAdmin ? null : getPageSEO(path);
 
     if (!page) {
+      if (!isAdmin) document.title = "Page not found | Askaran Binjraj";
       setMetaContent("name", "robots", "noindex, nofollow");
       removeCanonicalUrl();
+      setPageJsonLd(null);
       return;
     }
 
-    const canonicalUrl = SITE_ORIGIN + (path === "/" ? "/" : path);
+    const canonicalUrl = canonicalFor(page.path);
+    const imageUrl = absoluteUrl(page.image);
     document.title = page.title;
     setMetaContent("name", "description", page.description);
-    setMetaContent("name", "robots", "index, follow");
-    setMetaContent("property", "og:type", "website");
-    setMetaContent("property", "og:site_name", "Askaran Binjraj");
+    setMetaContent("name", "robots", isPreviewHost() ? "noindex, follow" : "index, follow, max-image-preview:large");
+    setMetaContent("property", "og:type", page.type);
+    setMetaContent("property", "og:site_name", SITE_NAME);
+    setMetaContent("property", "og:locale", "en_IN");
     setMetaContent("property", "og:title", page.title);
     setMetaContent("property", "og:description", page.description);
     setMetaContent("property", "og:url", canonicalUrl);
-    setMetaContent("name", "twitter:card", "summary");
+    setMetaContent("property", "og:image", imageUrl);
+    if (page.image === DEFAULT_OG_IMAGE) {
+      setMetaContent("property", "og:image:width", "1200");
+      setMetaContent("property", "og:image:height", "630");
+      setMetaContent("property", "og:image:alt", "Askaran Binjraj Shopping Mall in Dhekiajuli, Assam");
+    } else {
+      removeMeta("property", "og:image:width");
+      removeMeta("property", "og:image:height");
+      if (page.imageAlt) setMetaContent("property", "og:image:alt", page.imageAlt);
+      else removeMeta("property", "og:image:alt");
+    }
+    setMetaContent("name", "twitter:card", "summary_large_image");
     setMetaContent("name", "twitter:title", page.title);
     setMetaContent("name", "twitter:description", page.description);
+    setMetaContent("name", "twitter:image", imageUrl);
     setCanonicalUrl(canonicalUrl);
+    setPageJsonLd(buildPageJsonLd(page));
   }, [pathname]);
 
   return null;
 };
+
+const NotFound = () => (
+  <main className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-start justify-center px-6 py-32">
+    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-red">Page not found</p>
+    <h1 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">We couldn’t find that page.</h1>
+    <p className="mt-4 text-brand-mid">The link may be old or mistyped. Here are a few good places to start.</p>
+    <div className="mt-8 flex flex-wrap gap-3">
+      <a href="/" className="border border-brand-border px-5 py-3 text-sm">Home</a>
+      <a href="/collections" className="border border-brand-border px-5 py-3 text-sm">Collections</a>
+      <a href="/contact" className="border border-brand-border px-5 py-3 text-sm">Visit &amp; Contact</a>
+    </div>
+  </main>
+);
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -291,6 +299,8 @@ function AppRoutes() {
         <Route path="/careers" element={<Careers />} />
         <Route path="/cultures-events" element={<CultureEvents />} />
         <Route path="/contact" element={<Contact />} />
+
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       {!isAdminRoute && <Footer />}
