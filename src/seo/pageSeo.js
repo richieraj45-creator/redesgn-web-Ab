@@ -7,6 +7,7 @@ import { BLOG_POSTS } from "../data/blogPosts";
 export const SITE_ORIGIN = "https://askaranbinjraj.com";
 export const SITE_NAME = "Askaran Binjraj";
 export const DEFAULT_OG_IMAGE = "/assets/og-askaran-binjraj.jpg";
+export const HOME_DESCRIPTION = "Askaran Binjraj, a family shopping mall in Dhekiajuli, Sonitpur since 1880: fashion, Assam silk and sarees, footwear, beauty, travel and home essentials.";
 
 const makeDescription = (value) => {
   const clean = value.replace(/\s+/g, " ").trim();
@@ -21,6 +22,33 @@ export const normalizePath = (pathname) => {
 
 const HOME = { name: "Home", path: "/" };
 
+// Titles and descriptions written from each department's own content.
+// Keep titles near 60 characters and descriptions at 155 or fewer.
+// Shorter search titles for blog posts whose headlines run long.
+const BLOG_SEO_TITLES = {
+  "winter-ethnic-wear-guide-askaran-binjraj": "Winter Ethnic Wear Guide | Askaran Binjraj, Dhekiajuli",
+  "why-askaran-binjraj-is-one-of-the-best-shopping-malls-in-assam": "Why Askaran Binjraj Is One of Assam’s Best Shopping Malls",
+  "why-askaran-binjraj-is-dhekiajulis-favourite-family-shopping-destination": "Dhekiajuli’s Favourite Family Shopping Mall | Askaran Binjraj",
+};
+
+const CATEGORY_SEO = {
+  sarees: ["Banarasi & Assam Silk Sarees in Dhekiajuli | Askaran Binjraj", "Banarasi, pure silk, Assam silk, South silk, Tant and wedding sarees, plus Mekhela Chador, on the 3rd floor of Askaran Binjraj in Dhekiajuli, Assam."],
+  womens: ["Women’s Clothing in Dhekiajuli, Assam | Askaran Binjraj", "Kurtis, kurta sets, party wear, tops, denim, palazzos, loungewear, activewear and handbags for women at Askaran Binjraj in Dhekiajuli, Sonitpur, Assam."],
+  mens: ["Men’s Clothing Store in Dhekiajuli, Assam | Askaran Binjraj", "Shirts, T-shirts, denims, suits, blazers and festive ethnic wear for men on the ground floor of Askaran Binjraj in Dhekiajuli, Sonitpur, Assam."],
+  girls: ["Girls’ Clothing & Party Frocks in Dhekiajuli | Askaran Binjraj", "Party frocks, gowns, festive ethnic wear, tops, tees and shirts for girls up to 16 years at the Kids Wear Studio of Askaran Binjraj, Dhekiajuli, Assam."],
+  boys: ["Boys’ Clothing & Kurta Sets in Dhekiajuli | Askaran Binjraj", "Shirts, polos, T-shirts, jeans, trousers, shorts and festive kurta sets for boys up to 16 years at the Kids Wear Studio of Askaran Binjraj, Dhekiajuli, Assam."],
+  infants: ["Baby Clothes & Newborn Care in Dhekiajuli | Askaran Binjraj", "Infant sets, clothing, toiletries and baby care from Johnson & Johnson, Mee Mee, Chicco and Himalaya on the 1st floor of Askaran Binjraj, Dhekiajuli."],
+  lehengas: ["Bridal & Party Lehengas in Dhekiajuli, Assam | Askaran Binjraj", "Velvet bridal, Banarasi silk, organza, chikankari, gota patti and sangeet lehengas for weddings and festive days in the Bridal Suite at Askaran Binjraj."],
+  "traditional-wear": ["Mekhela Chador & Ethnic Wear, Dhekiajuli | Askaran Binjraj", "Assamese Mekhela Chador, Bodo Dokhna, silk sarees, salwar suits, Anarkalis, abayas and men’s dhoti, kurta and gamosa at Askaran Binjraj in Dhekiajuli, Assam."],
+  footwear: ["Family Footwear Store in Dhekiajuli, Assam | Askaran Binjraj", "Everyday, party and festive footwear for men, women, boys, girls and infants, all on the 4th floor of Askaran Binjraj in Dhekiajuli, Sonitpur, Assam."],
+  "furnishing-decor": ["Home Furnishing & Decor in Dhekiajuli, Assam | Askaran Binjraj", "Bedsheets, curtains, blankets, quilts, towels, cushions and rugs for your home, on the 1st floor of Askaran Binjraj in Dhekiajuli, Sonitpur, Assam."],
+  "travel-gear": ["Suitcases, Bags & Travel Gear in Dhekiajuli | Askaran Binjraj", "Suitcases, duffle bags, rucksacks, laptop bags and travel accessories for holidays, commutes and weekends on the 4th floor of Askaran Binjraj, Dhekiajuli."],
+  "home-improvements": ["Crockery, Kitchen & Home Needs in Dhekiajuli | Askaran Binjraj", "Crockery, steelware, glassware, kitchen appliances, cleaning and bathroom accessories on the 4th floor of Askaran Binjraj in Dhekiajuli, Sonitpur, Assam."],
+  "toys-school": ["Toys, Board Games & School Bags in Dhekiajuli | Askaran Binjraj", "Board games, puzzles, school bags, art supplies, stationery, lunch boxes and bottles on the 4th floor of Askaran Binjraj in Dhekiajuli, Assam."],
+  "jewellery-lifestyle": ["Jewellery, Watches & Accessories, Dhekiajuli | Askaran Binjraj", "Wedding, festive and party jewellery sets, watches, sunglasses, leather belts, wallets and handbags on the 3rd floor of Askaran Binjraj in Dhekiajuli, Assam."],
+};
+
+
 const POLICIES = {
   "/exchange-policy": { title: "Exchange Policy | Askaran Binjraj", description: "Review the exchange policy for products purchased at Askaran Binjraj Shopping Mall in Dhekiajuli, Assam.", crumb: "Exchange Policy" },
   "/shipping-policy": { title: "Shipping Policy | Askaran Binjraj", description: "Review the shipping policy and delivery information for Askaran Binjraj online orders.", crumb: "Shipping Policy" },
@@ -29,12 +57,12 @@ const POLICIES = {
 };
 
 const SIMPLE_PAGES = {
-  "/collections": { title: "Clothing, Travel & Home Collections | Askaran Binjraj", description: "Browse clothing, traditional wear, footwear, travel, home and family essentials at Askaran Binjraj in Dhekiajuli, Assam. Find your next favourite in store or online.", crumb: "Collections" },
-  "/about": { title: "Our Story | Askaran Binjraj, Dhekiajuli", description: "Discover Askaran Binjraj’s family retail story since 1880, six generations, and a shopping destination for fashion, heritage and everyday needs in Dhekiajuli, Assam.", crumb: "About Us" },
-  "/careers": { title: "Careers | Askaran Binjraj, Dhekiajuli", description: "Explore retail, digital, people, finance, inventory and buying career opportunities at Askaran Binjraj in Dhekiajuli, Assam.", crumb: "Careers" },
-  "/contact": { title: "Visit & Contact | Askaran Binjraj, Dhekiajuli", description: "Plan a visit to Askaran Binjraj Shopping Mall at NH-15, Ward No. 7, Dhekiajuli, Sonitpur, Assam. Open daily from 10:00 AM to 10:00 PM.", crumb: "Contact" },
-  "/cultures-events": { title: "Culture & Events | Askaran Binjraj, Assam", description: "Discover culture, celebrations and community events at Askaran Binjraj in Dhekiajuli, Assam.", crumb: "Culture & Events" },
-  "/blogs": { title: "Style Guides & Stories | Askaran Binjraj", description: "Read style guides, heritage stories and family shopping inspiration from Askaran Binjraj in Dhekiajuli, Assam.", crumb: "Blogs" },
+  "/collections": { title: "All Departments & Collections | Askaran Binjraj, Dhekiajuli", description: "Sarees, women’s, men’s and kids’ wear, lehengas, footwear, home, travel, toys and jewellery: 14 departments across five floors at Askaran Binjraj, Dhekiajuli.", crumb: "Collections" },
+  "/about": { title: "About Us: Family Shopping Mall Since 1880 | Askaran Binjraj", description: "Six generations of family retail in Dhekiajuli since 1880. Read our story, explore our five floors and visit Chatar Patar, our vegetarian food stop.", crumb: "About Us" },
+  "/careers": { title: "Careers & Retail Jobs in Dhekiajuli, Assam | Askaran Binjraj", description: "Join Askaran Binjraj in Dhekiajuli: roles in retail and sales, digital and e-commerce, people, finance, inventory, buying and logistics. Apply online today.", crumb: "Careers" },
+  "/contact": { title: "Visit & Contact | Askaran Binjraj Shopping Mall, Dhekiajuli", description: "Plan a visit to Askaran Binjraj Shopping Mall at NH-15, Ward No. 7, Dhekiajuli, Sonitpur, Assam. Open daily from 10:00 AM to 10:00 PM.", crumb: "Contact" },
+  "/cultures-events": { title: "Culture & Events | Askaran Binjraj, Dhekiajuli, Assam", description: "People, places and moments from Askaran Binjraj: festive celebrations, community events and everyday stories from our shopping mall in Dhekiajuli, Assam.", crumb: "Culture & Events" },
+  "/blogs": { title: "Style Guides & Stories | Askaran Binjraj, Dhekiajuli", description: "Read style guides, heritage stories and family shopping inspiration from Askaran Binjraj in Dhekiajuli, Assam.", crumb: "Blogs" },
   ...POLICIES,
 };
 
@@ -46,7 +74,7 @@ export const getPageSEO = (pathname) => {
     return {
       path,
       title: "Shopping Mall in Dhekiajuli, Assam | Askaran Binjraj",
-      description: "Explore fashion, Assam silk, sarees, footwear, beauty, travel and home essentials at Askaran Binjraj in Dhekiajuli, Assam. Visit us or shop online.",
+      description: HOME_DESCRIPTION,
       image: DEFAULT_OG_IMAGE,
       type: "website",
       breadcrumbs: [],
@@ -69,11 +97,11 @@ export const getPageSEO = (pathname) => {
     const slug = path.slice("/collections/".length);
     const category = CATEGORIES.find((item) => item.slug === slug);
     if (!category) return null;
-    const categoryName = category.slug === "womens" ? "Women’s Fashion" : category.slug === "mens" ? "Men’s Clothing" : category.name;
+    const written = CATEGORY_SEO[category.slug];
     return {
       path,
-      title: categoryName + " in Dhekiajuli, Assam | Askaran Binjraj",
-      description: makeDescription((category.intro?.[0] || "Explore the " + categoryName + " collection.") + " Visit Askaran Binjraj in Dhekiajuli, Assam."),
+      title: written ? written[0] : category.name + " in Dhekiajuli, Assam | Askaran Binjraj",
+      description: written ? written[1] : makeDescription((category.intro?.[0] || "Explore the " + category.name + " collection.") + " Visit Askaran Binjraj in Dhekiajuli, Assam."),
       image: category.heroImage || category.image || DEFAULT_OG_IMAGE,
       type: "website",
       breadcrumbs: [HOME, { name: "Collections", path: "/collections" }, { name: category.name, path }],
@@ -86,7 +114,7 @@ export const getPageSEO = (pathname) => {
     if (!post) return null;
     return {
       path,
-      title: post.title + " | Askaran Binjraj",
+      title: BLOG_SEO_TITLES[post.slug] || post.title + " | Askaran Binjraj",
       description: makeDescription(post.excerpt),
       image: post.image || DEFAULT_OG_IMAGE,
       imageAlt: post.imageAlt,

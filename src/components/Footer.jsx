@@ -98,7 +98,7 @@ export const Footer = () => (
             <li><Link className="link-underline transition-colors hover:text-brand-red" to="/shipping-policy">Shipping Policy</Link></li>
             <li><Link className="link-underline transition-colors hover:text-brand-red" to="/terms-conditions">Terms and Conditions</Link></li>
             <li><Link className="link-underline transition-colors hover:text-brand-red" to="/disclaimer">Disclaimer</Link></li>
-            <li><Link className="link-underline transition-colors hover:text-brand-red" to="/about">Best Shopping Mall in Assam</Link></li>
+            <li><Link className="link-underline transition-colors hover:text-brand-red" to="/blogs/why-askaran-binjraj-is-one-of-the-best-shopping-malls-in-assam">Best Shopping Mall in Assam</Link></li>
           </ul>
         </div>
 

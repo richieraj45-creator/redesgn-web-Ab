@@ -45,7 +45,7 @@ export default function PolicyPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-muted">Useful Links</p>
             <nav aria-label="Policies" className="mt-4 flex flex-col">
               {POLICY_LINKS.map(([label, to]) => <Link key={to} to={to} className="border-b border-brand-border py-3 text-sm text-brand-mid transition-colors hover:text-brand-red">{label}</Link>)}
-              <Link to="/about" className="border-b border-brand-border py-3 text-sm text-brand-mid transition-colors hover:text-brand-red">Best Shopping Mall in Assam</Link>
+              <Link to="/blogs/why-askaran-binjraj-is-one-of-the-best-shopping-malls-in-assam" className="border-b border-brand-border py-3 text-sm text-brand-mid transition-colors hover:text-brand-red">Best Shopping Mall in Assam</Link>
             </nav>
           </div>
         </aside>

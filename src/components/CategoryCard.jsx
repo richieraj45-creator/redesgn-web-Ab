@@ -9,7 +9,7 @@ export const CategoryCard = ({ category, className = "", tall = false }) => (
   >
     <img
       src={category.image}
-      alt={category.name}
+      alt={`${category.name} at Askaran Binjraj, Dhekiajuli`}
       loading="lazy"
       decoding="async"
       className="absolute inset-0 h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.05]"
