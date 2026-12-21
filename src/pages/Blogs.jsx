@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { GoogleReviewPanel } from "../components/GoogleReview";
 import { ArrowUpRight, Clock3 } from "lucide-react";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { Reveal } from "../components/Reveal";
@@ -64,6 +65,7 @@ export function BlogPostPage({ post }) {
           {post.sections.map((section) => <section key={section.heading}><h2 className="font-serif text-2xl sm:text-3xl">{section.heading}</h2><p className="mt-3 text-base leading-8 text-brand-mid">{section.body}</p></section>)}
         </div>
         <div className="mt-12 border-y border-brand-border py-8"><p className="font-serif text-xl italic leading-relaxed">{post.cta}</p><div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">{post.links.map((link) => <Link key={link.to} to={link.to} className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.13em] text-brand-red hover:text-brand-redDark">{link.label}<ArrowUpRight className="h-3 w-3" /></Link>)}</div></div>
+        <GoogleReviewPanel source="blog" className="mt-10" />
         <Link to="/blogs" className="mt-8 inline-block text-sm text-brand-mid underline underline-offset-4 hover:text-brand-red">← Back to all stories</Link>
       </article>
     </main>

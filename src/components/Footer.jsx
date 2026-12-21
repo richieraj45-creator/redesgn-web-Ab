@@ -9,6 +9,7 @@ import {
   Facebook,
   Instagram,
   Youtube,
+  Star,
 } from "lucide-react";
 import { CONTACT } from "../data/siteData";
 
@@ -120,6 +121,10 @@ export const Footer = () => (
             <li className="flex gap-3">
               <Clock className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-red" />
               <span>{CONTACT.hoursDaily}</span>
+            </li>
+            <li className="flex gap-3">
+              <Star className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-red" />
+              <a href={CONTACT.googleReviewUrl} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-brand-red" data-testid="footer-google-review">Review us on Google</a>
             </li>
           </ul>
         </div>

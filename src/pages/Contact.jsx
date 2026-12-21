@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { MapPin, Phone, Mail, Clock, ArrowUpRight, Send } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
 import { Breadcrumbs } from "../components/Breadcrumbs";
+import { GoogleReviewPanel } from "../components/GoogleReview";
 import { CONTACT, CONTACT_LOCATION_IMG } from "../data/siteData";
 
 const SUPABASE_URL = process.env.REACT_APP_SUPABASE_URL;
@@ -126,6 +127,8 @@ export default function Contact() {
             );
           })}
         </Stagger>
+
+        <GoogleReviewPanel source="contact" className="mt-10" />
 
         <div className="mt-16 grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">

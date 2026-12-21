@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, BadgeCheck, Gem, HeartHandshake, Layers3, MapPin, Sparkles, Star, Utensils } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Gem, HeartHandshake, Layers3, MapPin, Sparkles, Utensils } from "lucide-react";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import { GoogleRatingCard, GoogleReviewPanel } from "../components/GoogleReview";
 import { CONTACT, MALL_EXTERIOR, STORE_PHOTOS } from "../data/siteData";
 
 const STATS = [
@@ -31,14 +32,6 @@ const VALUES = [
   { icon: Gem, title: "Quality", body: "Carefully chosen fabrics, dependable everyday wear and products selected for comfort and durability." },
   { icon: Sparkles, title: "Variety", body: "Traditional and contemporary fashion, occasionwear and lifestyle essentials for every generation." },
   { icon: HeartHandshake, title: "Trust", body: "A customer-first approach and personal service shaped by a family retail story across generations." },
-];
-
-const TESTIMONIALS = [
-  { name: "Ranjit Das", note: "Long-time customer", body: "Ranjit has shopped here since the store was smaller and values that familiar, personal service as it has grown." },
-  { name: "Jagat Kumar", note: "Customer", body: "Jagat appreciates the quality, fair prices and comfortable, durable menswear selection." },
-  { name: "Komal Sharma", note: "Customer", body: "Komal highlights the thoughtful designs, responsive team and polished shopping experience." },
-  { name: "Ankita Sharma", note: "Regular customer", body: "Ankita enjoys finding traditional and everyday styles together, with more variety than she expected locally." },
-  { name: "Priya Baruah", note: "Customer", body: "Priya remembers finding a Bihu outfit for her daughter, with helpful sizing advice and quality that felt worth the price." },
 ];
 
 const FEATURED_BRANDS = [
@@ -401,28 +394,29 @@ export default function About() {
 
       <section className="border-y border-brand-border bg-white" data-testid="about-testimonials">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-20 lg:px-12">
-          <Reveal className="mb-10 grid gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
-            <div>
-            <p className="eyebrow">Customer stories</p>
-            <h2 className="mt-4 font-serif text-3xl font-medium tracking-tight sm:text-4xl lg:text-5xl">Good visits stay with you.</h2>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-brand-mid">Familiar Service, Thoughtful Help and a Wide Choice are the details our Customers remember.</p>
-            </div>
-            <a href={CONTACT.mapsReviewUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border-b border-brand-red pb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-red">Share your experience <ArrowUpRight className="h-3.5 w-3.5" /></a>
+          <Reveal className="mb-10 max-w-2xl">
+            <p className="eyebrow">Customer reviews</p>
+            <h2 className="mt-4 font-serif text-3xl font-medium tracking-tight sm:text-4xl lg:text-5xl">Don’t take our word for it.</h2>
+            <p className="mt-4 text-base leading-relaxed text-brand-mid">These are the real numbers from our Google listing. Open the reviews, read them and judge for yourself.</p>
           </Reveal>
           <Stagger className="grid gap-4 lg:grid-cols-12">
             <StaggerItem className="lg:col-span-5">
-              <figure className="relative flex h-full min-h-[300px] flex-col justify-between overflow-hidden !bg-brand-ink p-7 text-white sm:p-9">
-                <span aria-hidden="true" className="pointer-events-none absolute -right-1 top-0 font-serif text-[12rem] leading-none text-white/[0.055]">“</span>
-                <div className="relative">
-                  <div className="flex gap-1 text-brand-gold" aria-label="Five star customer review">{[0, 1, 2, 3, 4].map((star) => <Star key={star} className="h-3.5 w-3.5 fill-current" />)}</div>
-                  <blockquote className="mt-6 max-w-md font-serif text-2xl leading-relaxed sm:text-3xl">{TESTIMONIALS[0].body}</blockquote>
-                </div>
-                <figcaption className="relative mt-8 border-t border-white/20 pt-4"><span className="block text-xs font-bold uppercase tracking-[0.14em]">{TESTIMONIALS[0].name}</span><span className="mt-1 block text-[10px] uppercase tracking-[0.12em] text-white/55">{TESTIMONIALS[0].note}</span></figcaption>
-              </figure>
+              <GoogleRatingCard />
             </StaggerItem>
             <StaggerItem className="lg:col-span-7">
-              <div className="grid h-full gap-4 sm:grid-cols-2">
-                {TESTIMONIALS.slice(1).map((review) => <figure key={review.name} className="flex h-full min-h-[180px] flex-col border border-brand-border bg-brand-paper p-5 sm:p-6"><div className="flex gap-1 text-brand-red" aria-hidden="true">{[0, 1, 2, 3, 4].map((star) => <Star key={star} className="h-3 w-3 fill-current" />)}</div><blockquote className="mt-4 flex-1 font-serif text-lg leading-relaxed text-brand-ink">{review.body}</blockquote><figcaption className="mt-5 border-t border-brand-border pt-3"><span className="block text-[10px] font-bold uppercase tracking-[0.14em]">{review.name}</span><span className="mt-1 block text-[9px] uppercase tracking-[0.12em] text-brand-muted">{review.note}</span></figcaption></figure>)}
+              <div className="flex h-full flex-col gap-4">
+                <GoogleReviewPanel source="about" className="flex-1" />
+                <div className="rounded-2xl border border-brand-border bg-brand-paper p-6 sm:p-7" data-testid="about-check-us">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-muted">Check us yourself</p>
+                  <ul className="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+                    <li><a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand-ink underline-offset-4 hover:text-brand-red hover:underline">Our Google Maps listing <ArrowUpRight className="h-3.5 w-3.5" /></a></li>
+                    <li><a href="https://www.instagram.com/askaranbinjraj" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand-ink underline-offset-4 hover:text-brand-red hover:underline">Instagram @askaranbinjraj <ArrowUpRight className="h-3.5 w-3.5" /></a></li>
+                    <li><a href="https://www.facebook.com/askaranbinjrajdkj" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand-ink underline-offset-4 hover:text-brand-red hover:underline">Facebook page <ArrowUpRight className="h-3.5 w-3.5" /></a></li>
+                    <li><a href="https://youtube.com/@askaranbinjraj" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand-ink underline-offset-4 hover:text-brand-red hover:underline">YouTube @askaranbinjraj <ArrowUpRight className="h-3.5 w-3.5" /></a></li>
+                    <li><a href={CONTACT.phoneMobileHref} className="inline-flex items-center gap-1.5 text-brand-ink underline-offset-4 hover:text-brand-red hover:underline">Call {CONTACT.phoneMobile}</a></li>
+                    <li className="text-brand-mid">{CONTACT.addressShort}</li>
+                  </ul>
+                </div>
               </div>
             </StaggerItem>
           </Stagger>
