@@ -2,13 +2,24 @@ import { Reveal } from "../components/Reveal";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { MALL_EXTERIOR, STORE_PHOTOS } from "../data/siteData";
 
-const STORIES = [
+const photo = (index, title, caption) => ({ ...STORE_PHOTOS[index], image: STORE_PHOTOS[index].src, title, caption });
+
+const FEATURED = [
   { title: "A place to gather", caption: "A familiar landmark in the heart of Dhekiajuli.", image: MALL_EXTERIOR, alt: "Shopping centre exterior in Dhekiajuli", width: 1536, height: 1024 },
-  { ...STORE_PHOTOS[0], title: "A view across the mall", caption: "Explore the floors, displays and spaces inside." },
-  { ...STORE_PHOTOS[9], title: "Everyday family essentials", caption: "A look at the products and displays inside the store." },
-  { ...STORE_PHOTOS[4], title: "Style across generations", caption: "Thoughtful finds for everyday moments and special occasions." },
-  ...STORE_PHOTOS.filter((_, index) => ![0, 4, 9].includes(index)),
+  photo(0, "A view across the mall", "Explore the floors, displays and spaces inside."),
+  photo(8, "Everyday family essentials", "A look at the products and displays inside the store."),
+  photo(4, "Style across generations", "Thoughtful finds for everyday moments and special occasions."),
 ];
+
+const USED_TITLES = new Set(FEATURED.map((story) => story.title));
+
+const MORE = STORE_PHOTOS.filter((_, index) => ![0, 4, 8].includes(index)).map((item) => {
+  const title = USED_TITLES.has(item.caption) ? item.alt : item.caption;
+  USED_TITLES.add(title);
+  return { ...item, image: item.src, title, caption: item.alt };
+});
+
+const STORIES = [...FEATURED, ...MORE];
 
 export default function CultureEvents() {
   return (
@@ -34,7 +45,7 @@ export default function CultureEvents() {
         </Reveal>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-2">
           {STORIES.map((story, index) => (
-            <Reveal key={story.title} delay={index * 0.04}>
+            <Reveal key={story.image} delay={index * 0.04}>
               <article className="group overflow-hidden border border-white/70 bg-white/60 backdrop-blur-xl">
                 <div className="aspect-[4/3] overflow-hidden bg-brand-alt">
                   <img src={story.image} alt={story.alt} loading="lazy" decoding="async" width={story.width} height={story.height} className="h-full w-full object-cover contrast-[1.05] saturate-[1.08] transition-transform duration-200 group-hover:scale-[1.04]" />
