@@ -26,6 +26,7 @@ const HOME = { name: "Home", path: "/" };
 // Keep titles near 60 characters and descriptions at 155 or fewer.
 // Shorter search titles for blog posts whose headlines run long.
 const BLOG_SEO_TITLES = {
+  "magh-bihu-shopping-in-dhekiajuli": "Magh Bihu Shopping in Dhekiajuli | Askaran Binjraj",
   "winter-ethnic-wear-guide-askaran-binjraj": "Winter Ethnic Wear Guide | Askaran Binjraj, Dhekiajuli",
   "why-askaran-binjraj-is-one-of-the-best-shopping-malls-in-assam": "Why Askaran Binjraj Is One of Assam’s Best Shopping Malls",
   "why-askaran-binjraj-is-dhekiajulis-favourite-family-shopping-destination": "Dhekiajuli’s Favourite Family Shopping Mall | Askaran Binjraj",
