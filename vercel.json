@@ -201,6 +201,76 @@
       "status": 301
     },
     {
+      "src": "^/footwear-in-dhekiajuli/?$",
+      "headers": {
+        "Location": "/collections/footwear"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/lehengas/?$",
+      "headers": {
+        "Location": "/collections/lehengas"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/traditional-wear/?$",
+      "headers": {
+        "Location": "/collections/traditional-wear"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/girls-clothing-store-dhekiajuli/?$",
+      "headers": {
+        "Location": "/collections/girls"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/boys-clothing-store-in-dhekiajuli/?$",
+      "headers": {
+        "Location": "/collections/boys"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/boys-clothing-fashion-dhekiajuli/?$",
+      "headers": {
+        "Location": "/collections/boys"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/women-store-in-assam/?$",
+      "headers": {
+        "Location": "/collections/womens"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/home-improvements-in-dhekiajuli/?$",
+      "headers": {
+        "Location": "/collections/home-improvements"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/kids-wear-in-dhekiajuli/?$",
+      "headers": {
+        "Location": "/collections"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/shopping-mall-products-in-dhekiajuli/?$",
+      "headers": {
+        "Location": "/collections"
+      },
+      "status": 301
+    },
+    {
       "src": "^/(winter-ethnic-wear-guide-askaran-binjraj|why-askaran-binjraj-is-one-of-the-best-shopping-malls-in-assam|why-askaran-binjraj-is-dhekiajulis-favourite-family-shopping-destination)/?$",
       "headers": {
         "Location": "/blogs/$1"
