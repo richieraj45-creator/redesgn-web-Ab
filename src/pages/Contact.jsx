@@ -36,6 +36,12 @@ const INFO_CARDS = [
 export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
   const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  // Only the message goes in the link; WhatsApp already shows who is writing.
+  const whatsappHref = `${CONTACT.whatsappUrl.split("?")[0]}?text=${encodeURIComponent(
+    `Hello, I have an enquiry.\n\n${form.message}`
+  )}`;
 
   const submit = async (e) => {
     e.preventDefault();
@@ -43,6 +49,7 @@ export default function Contact() {
     if (sending) return;
 
     setSending(true);
+    setFailed(false);
 
     try {
       if (!SUPABASE_URL || !SUPABASE_KEY) {
@@ -73,7 +80,8 @@ export default function Contact() {
       setForm({ name: "", phone: "", email: "", message: "" });
     } catch (error) {
       console.error("Enquiry submission error:", error);
-      toast.error("Could not send your enquiry. Please call us directly.");
+      setFailed(true);
+      toast.error("Could not send your enquiry. Please use WhatsApp or call us.");
     } finally {
       setSending(false);
     }
@@ -154,6 +162,14 @@ export default function Contact() {
                 {sending ? "Sending…" : "Send Enquiry"}
                 <Send className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
               </button>
+              {failed && (
+                <div role="alert" data-testid="contact-form-fallback" className="mt-5 border-t border-brand-borderMid pt-5">
+                  <p className="text-sm text-brand-ink">Your enquiry was not sent. You can send the same message on WhatsApp.</p>
+                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" data-testid="contact-form-whatsapp" className="mt-3 inline-flex items-center gap-2 border border-brand-ink px-6 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-brand-ink transition-colors duration-300 hover:bg-brand-ink hover:text-white">
+                    Send on WhatsApp <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
+              )}
             </form>
           </Reveal>
 
