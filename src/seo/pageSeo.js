@@ -34,7 +34,7 @@ const BLOG_SEO_TITLES = {
 const CATEGORY_SEO = {
   sarees: ["Banarasi & Assam Silk Sarees in Dhekiajuli | Askaran Binjraj", "Banarasi, pure silk, Assam silk, South silk, Tant and wedding sarees, plus Mekhela Chador, on the 3rd floor of Askaran Binjraj in Dhekiajuli, Assam."],
   womens: ["Women’s Clothing in Dhekiajuli, Assam | Askaran Binjraj", "Kurtis, kurta sets, party wear, tops, denim, palazzos, loungewear, activewear and handbags for women at Askaran Binjraj in Dhekiajuli, Sonitpur, Assam."],
-  mens: ["Men’s Clothing Store in Dhekiajuli, Assam | Askaran Binjraj", "Shirts, T-shirts, denims, suits, blazers and festive ethnic wear for men on the ground floor of Askaran Binjraj in Dhekiajuli, Sonitpur, Assam."],
+  mens: ["Men’s Clothing Store in Dhekiajuli, Assam | Askaran Binjraj", "Shirts, T-shirts, denims, suits, blazers and festive ethnic wear for men on the 1st floor of Askaran Binjraj in Dhekiajuli, Sonitpur, Assam."],
   girls: ["Girls’ Clothing & Party Frocks in Dhekiajuli | Askaran Binjraj", "Party frocks, gowns, festive ethnic wear, tops, tees and shirts for girls up to 16 years at the Kids Wear Studio of Askaran Binjraj, Dhekiajuli, Assam."],
   boys: ["Boys’ Clothing & Kurta Sets in Dhekiajuli | Askaran Binjraj", "Shirts, polos, T-shirts, jeans, trousers, shorts and festive kurta sets for boys up to 16 years at the Kids Wear Studio of Askaran Binjraj, Dhekiajuli, Assam."],
   infants: ["Baby Clothes & Newborn Care in Dhekiajuli | Askaran Binjraj", "Infant sets, clothing, toiletries and baby care from Johnson & Johnson, Mee Mee, Chicco and Himalaya on the 1st floor of Askaran Binjraj, Dhekiajuli."],
@@ -45,7 +45,7 @@ const CATEGORY_SEO = {
   "travel-gear": ["Suitcases, Bags & Travel Gear in Dhekiajuli | Askaran Binjraj", "Suitcases, duffle bags, rucksacks, laptop bags and travel accessories for holidays, commutes and weekends on the 4th floor of Askaran Binjraj, Dhekiajuli."],
   "home-improvements": ["Crockery, Kitchen & Home Needs in Dhekiajuli | Askaran Binjraj", "Crockery, steelware, glassware, kitchen appliances, cleaning and bathroom accessories on the 4th floor of Askaran Binjraj in Dhekiajuli, Sonitpur, Assam."],
   "toys-school": ["Toys, Board Games & School Bags in Dhekiajuli | Askaran Binjraj", "Board games, puzzles, school bags, art supplies, stationery, lunch boxes and bottles on the 4th floor of Askaran Binjraj in Dhekiajuli, Assam."],
-  "jewellery-lifestyle": ["Jewellery, Watches & Accessories, Dhekiajuli | Askaran Binjraj", "Wedding, festive and party jewellery sets, watches, sunglasses, leather belts, wallets and handbags on the 3rd floor of Askaran Binjraj in Dhekiajuli, Assam."],
+  "jewellery-lifestyle": ["Jewellery, Watches & Accessories, Dhekiajuli | Askaran Binjraj", "Wedding, festive and party jewellery and handbags on the 3rd floor, watches, sunglasses and belts on the ground floor, at Askaran Binjraj, Dhekiajuli."],
 };
 
 
