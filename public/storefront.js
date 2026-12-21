@@ -249,18 +249,45 @@
   /* ---------- Newsletter ---------- */
   var form = document.getElementById("newsletter-form");
   if (form) {
+    var sending = false;
+    var note = form.parentNode.querySelector(".news-note");
+    var tell = function (text) {
+      note.setAttribute("role", "status");
+      note.textContent = text;
+    };
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var input = form.querySelector("input");
+      var button = form.querySelector("button");
       if (!input.value || input.value.indexOf("@") === -1) {
         input.focus();
         return;
       }
-      var thanks = document.createElement("p");
-      thanks.className = "news-thanks";
-      thanks.setAttribute("data-testid", "newsletter-thanks");
-      thanks.textContent = "Thank you — you're on the list.";
-      form.parentNode.replaceChild(thanks, form);
+      if (sending) return;
+      sending = true;
+      button.disabled = true;
+      fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: input.value })
+      }).then(function (response) {
+        if (response.ok) {
+          var thanks = document.createElement("p");
+          thanks.className = "news-thanks";
+          thanks.setAttribute("data-testid", "newsletter-thanks");
+          thanks.textContent = "Thank you, you're on the list.";
+          form.parentNode.replaceChild(thanks, form);
+          return;
+        }
+        if (response.status === 503) tell("Email sign-up is not open yet. Message us on WhatsApp for new arrivals and offers.");
+        else if (response.status === 400) tell("Please check your email address.");
+        else tell("We could not sign you up just now. Please try again later.");
+      }).catch(function () {
+        tell("We could not sign you up just now. Please try again later.");
+      }).then(function () {
+        sending = false;
+        button.disabled = false;
+      });
     });
   }
 })();

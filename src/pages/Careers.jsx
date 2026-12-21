@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Monitor, Store, Users, Calculator, Warehouse, ShoppingCart, Mail, Send } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
@@ -47,14 +48,25 @@ const DEPARTMENTS = [
 export default function Careers() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", role: "", message: "", cv: null });
   const [cvError, setCvError] = useState("");
+  // True once the server says it can email applications itself.
+  const [direct, setDirect] = useState(false);
+  const [sending, setSending] = useState(false);
+  const maxCvMb = direct ? 3 : 10;
+
+  useEffect(() => {
+    fetch("/api/careers")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((result) => setDirect(Boolean(result?.configured)))
+      .catch(() => {});
+  }, []);
 
   const updateField = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
 
   const selectCv = (event) => {
     const file = event.target.files?.[0] || null;
-    if (file && file.size > 10 * 1024 * 1024) {
+    if (file && file.size > maxCvMb * 1024 * 1024) {
       setForm((current) => ({ ...current, cv: null }));
-      setCvError("Please choose a CV smaller than 10 MB.");
+      setCvError(`Please choose a CV smaller than ${maxCvMb} MB.`);
       event.target.value = "";
       return;
     }
@@ -73,6 +85,38 @@ export default function Careers() {
     if (!form.cv) {
       setCvError("Please attach your CV to continue.");
       return;
+    }
+    if (sending) return;
+
+    if (direct) {
+      if (form.cv.size > maxCvMb * 1024 * 1024) {
+        setCvError(`Please choose a CV smaller than ${maxCvMb} MB.`);
+        return;
+      }
+      const formElement = event.currentTarget;
+      setSending(true);
+      try {
+        const data = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result).split(",")[1]);
+          reader.onerror = reject;
+          reader.readAsDataURL(form.cv);
+        });
+        const response = await fetch("/api/careers", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...form, cv: { name: form.cv.name, data }, website: formElement.elements.website.value }),
+        });
+        if (!response.ok) throw new Error("not sent");
+        toast.success("Thank you. Your application has reached our HR team.");
+        formElement.reset();
+        setForm({ name: "", email: "", phone: "", role: "", message: "", cv: null });
+        return;
+      } catch (error) {
+        toast.error("We could not send it from here. Your email app will open, so please attach your CV before sending.");
+      } finally {
+        setSending(false);
+      }
     }
     const body = [
       `To: ${CONTACT.careersEmail}`,
@@ -169,7 +213,7 @@ export default function Careers() {
           <div className="lg:col-span-4">
             <p className="eyebrow">Your next step</p>
             <h2 className="mt-3 font-serif text-3xl font-medium text-brand-ink sm:text-4xl">Ready to grow with us?</h2>
-              <p className="mt-4 text-sm leading-relaxed text-brand-mid">Tell us a little about yourself and we’ll prepare an email for your application.</p>
+              <p className="mt-4 text-sm leading-relaxed text-brand-mid">{direct ? "Tell us a little about yourself and send your application to our HR team." : "Tell us a little about yourself and we’ll prepare an email for your application."}</p>
             <p className="mt-5 flex items-center gap-2 text-sm font-medium text-brand-ink"><Mail className="h-4 w-4 text-brand-red" /> {CONTACT.careersEmail}</p>
           </div>
           <form onSubmit={submitApplication} className="glass-panel grid gap-5 border p-5 sm:p-8 md:grid-cols-2 lg:col-span-8" data-testid="careers-application-form">
@@ -208,14 +252,15 @@ export default function Careers() {
                 aria-describedby="cv-help"
                 required
               />
-              <span id="cv-help" className="mt-2 block text-xs font-normal normal-case tracking-normal text-brand-muted">PDF, DOC, or DOCX · up to 10 MB{form.cv ? ` · Selected: ${form.cv.name}` : ""}</span>
+              <span id="cv-help" className="mt-2 block text-xs font-normal normal-case tracking-normal text-brand-muted">PDF, DOC, or DOCX · up to {maxCvMb} MB{form.cv ? ` · Selected: ${form.cv.name}` : ""}</span>
               {cvError && <span role="alert" className="mt-1 block text-xs font-medium normal-case tracking-normal text-brand-red">{cvError}</span>}
             </label>
             <div className="md:col-span-2">
-              <button type="submit" className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-brand-red px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-brand-redDark sm:w-auto" data-testid="careers-email-cta">
-                <Send className="h-4 w-4" /> Continue to email <ArrowUpRight className="h-4 w-4" />
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+              <button type="submit" disabled={sending} className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-brand-red px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-brand-redDark sm:w-auto" data-testid="careers-email-cta">
+                <Send className="h-4 w-4" /> {sending ? "Sending..." : direct ? "Send application" : "Continue to email"} <ArrowUpRight className="h-4 w-4" />
               </button>
-              <p className="mt-3 text-xs leading-relaxed text-brand-muted">On devices that support file sharing, your CV will be included in the share sheet. Otherwise, an email draft opens with your details; attach the selected CV in your email app before sending.</p>
+              <p className="mt-3 text-xs leading-relaxed text-brand-muted">{direct ? `Your details and CV are emailed to ${CONTACT.careersEmail} and used only to review your application.` : "On devices that support file sharing, your CV will be included in the share sheet. Otherwise, an email draft opens with your details; attach the selected CV in your email app before sending."}</p>
             </div>
           </form>
         </div>
