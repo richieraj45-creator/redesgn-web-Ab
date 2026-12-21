@@ -1,6 +1,7 @@
 {
   "buildCommand": "yarn build",
   "outputDirectory": "build",
+  "crons": [{ "path": "/api/keepalive", "schedule": "0 3 * * *" }],
   "routes": [
     {
       "src": "/(.*)",

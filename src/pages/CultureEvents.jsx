@@ -51,15 +51,26 @@ export default function CultureEvents() {
 
       <section className="border-t border-brand-border bg-brand-alt">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 md:grid-cols-12 md:items-center md:py-20 lg:px-12">
-          <div className="md:col-span-7">
-            <p className="eyebrow">Watch &amp; discover</p>
-            <h2 className="mt-4 font-serif text-3xl sm:text-4xl">Video stories are on the way</h2>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-brand-mid">This space is ready for event films, behind-the-scenes moments and community stories. Videos can be added here when they are available.</p>
-          </div>
           <div className="md:col-span-5">
-            <div className="glass-panel flex aspect-video items-center justify-center border px-6 text-center">
-              <span className="font-serif text-lg text-brand-mid">Video gallery coming soon</span>
+            <p className="eyebrow">Watch &amp; discover</p>
+            <h2 className="mt-4 font-serif text-3xl sm:text-4xl">Videos from our store</h2>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-brand-mid">New arrivals, festive looks and moments from Askaran Binjraj. Watch here, or follow us for the latest.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a className="inline-flex min-h-[44px] items-center border border-current px-5 text-sm" href="https://www.youtube.com/@askaranbinjraj" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a>
+              <a className="inline-flex min-h-[44px] items-center border border-current px-5 text-sm" href="https://www.instagram.com/askaranbinjraj/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
             </div>
+          </div>
+          <div className="md:col-span-7">
+            {/* The channel's uploads playlist, so new videos appear without a code change. */}
+            <iframe
+              className="aspect-video w-full border-0"
+              src="https://www.youtube-nocookie.com/embed/videoseries?list=UUm6QrY2anHIPWlJdFgDDVkQ"
+              title="Latest videos from Askaran Binjraj on YouTube"
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
           </div>
         </div>
       </section>
