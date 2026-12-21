@@ -1,5 +1,24 @@
 export const BLOG_POSTS = [
   {
+    slug: "magh-bihu-shopping-in-dhekiajuli",
+    legacySlug: "magh-bihu-shopping-in-dhekiajuli",
+    title: "Magh Bihu shopping in Dhekiajuli: what to buy and where to find it",
+    category: "Festive Guide",
+    date: "December 2026",
+    image: "/assets/blogs/magh-bihu-shopping.webp",
+    imageAlt: "Assam silk sarees and traditional wear for Magh Bihu at Askaran Binjraj",
+    excerpt: "A floor-by-floor guide to Magh Bihu shopping for women, men, children and the home, all in one visit.",
+    intro: "Magh Bihu, Assam’s harvest festival in mid-January, brings family meals, the meji fire and new clothes. Here is how to cover everyone in one visit to Askaran Binjraj.",
+    sections: [
+      { heading: "For women", body: "Head to the 2nd and 3rd floors. Sarees, lehengas and kurtis are there, and the 3rd floor also has cosmetics, jewellery and handbags." },
+      { heading: "For men", body: "Ethnic and western wear is on the 1st floor. Watches, belts, sunglasses and perfumes are on the ground floor." },
+      { heading: "For children", body: "Infant wear is on the 1st and 2nd floors, boys’ and girls’ clothing is on the 2nd floor, and the kids zone is on the 4th floor." },
+      { heading: "For the home", body: "Furnishing is on the 1st floor. Household items and utensils are on the 4th floor, along with footwear and travel gear." },
+    ],
+    cta: "We are on NH-15, Ward No. 7, Dhekiajuli. Call 088119 66701 if you have a question before you visit.",
+    links: [{ label: "Traditional wear", to: "/collections/traditional-wear" }, { label: "Explore sarees", to: "/collections/sarees" }, { label: "Plan your visit", to: "/contact" }],
+  },
+  {
     slug: "winter-ethnic-wear-guide-askaran-binjraj",
     legacySlug: "winter-ethnic-wear-guide-askaran-binjraj",
     title: "Embrace the Festive Chills: Your Ultimate Guide to Winter Ethnic Wear",
