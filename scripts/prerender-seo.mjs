@@ -128,6 +128,7 @@ for (const path of paths) {
       "</head>",
       () =>
         '<link rel="preload" as="style" href="/storefront.css"/>' +
+        '<link rel="preload" as="image" href="/assets/hero-womens.jpg" fetchpriority="high"/>' +
         '<link rel="preload" as="image" href="/assets/logo-stacked-transparent.webp" fetchpriority="high"/></head>'
     );
   }
