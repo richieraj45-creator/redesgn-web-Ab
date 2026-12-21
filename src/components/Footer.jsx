@@ -18,7 +18,7 @@ export const Footer = () => (
       <div className="interior-footer-grid grid gap-10">
         <div>
           <Link to="/" aria-label="Askaran Binjraj home" className="inline-flex items-center rounded-lg border border-brand-border bg-white p-2.5 shadow-sm">
-            <img src="/assets/logo-horizontal-transparent.png" alt="Askaran Binjraj" loading="lazy" decoding="async" className="h-10 w-auto" data-testid="footer-logo" />
+            <img src="/assets/logo-horizontal-transparent.webp" alt="Askaran Binjraj" loading="lazy" decoding="async" className="h-10 w-auto" data-testid="footer-logo" />
           </Link>
 
           <p className="mt-5 max-w-sm font-serif text-lg italic leading-relaxed text-brand-mid">

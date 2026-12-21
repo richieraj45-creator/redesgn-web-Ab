@@ -91,7 +91,7 @@ export const Navbar = () => {
       <div className={`interior-navbar-in ${scrolled ? "scrolled" : ""}`}>
         <Link to="/" aria-label="Home" className="interior-navbar-logo">
           <img
-            src="/assets/logo-horizontal-transparent.png"
+            src="/assets/logo-horizontal-transparent.webp"
             alt="Askaran Binjraj"
             data-testid="nav-logo"
           />

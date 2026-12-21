@@ -99,6 +99,7 @@
   "inLanguage": "en-IN",
   "publisher": { "@id": "https://askaranbinjraj.com/#store" }
 }</script>
+        <script defer src="/_vercel/insights/script.js"></script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -126,7 +127,7 @@
             #splash .sp-dots div { width: 3px; height: 3px; border-radius: 50%; background: #C8251E; }
             #splash .sp-progress { position: absolute; bottom: 32px; left: 50%; width: 120px; height: 1px; transform: translateX(-50%); }
             #splash .sp-progress > div { position: relative; width: 100%; height: 1px; overflow: hidden; background: #E8E3DA; }
-            #splash .sp-progress > div > div { position: absolute; inset: 0; background: #C8251E; transform: scaleX(0); transform-origin: left center; animation: splash-progress-fill 3.5s cubic-bezier(.4,0,.6,1) .1s both; }
+            #splash .sp-progress > div > div { position: absolute; inset: 0; background: #C8251E; transform: scaleX(0); transform-origin: left center; animation: splash-progress-fill 2.1s cubic-bezier(.4,0,.6,1) .1s both; }
             @keyframes intro-line-h { from { transform: scaleX(0); } to { transform: scaleX(1); } }
             @keyframes intro-line-v { from { transform: scaleY(0); } to { transform: scaleY(1); } }
             @keyframes splash-progress-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -162,14 +163,14 @@
                 <p class="sp-meta" style="left:50px">Est. 1880</p>
                 <p class="sp-meta" style="right:50px">6th Generation</p>
                 <div class="sp-center">
-                    <div class="sp-logo"><img alt="Askaran Binjraj" src="%PUBLIC_URL%/assets/logo-stacked-transparent.png"><div class="sp-shimmer"></div></div>
+                    <div class="sp-logo"><img alt="Askaran Binjraj" width="560" height="425" fetchpriority="high" src="%PUBLIC_URL%/assets/logo-stacked-transparent.webp"><div class="sp-shimmer"></div></div>
                     <div class="sp-divider"></div>
                     <p class="sp-tagline">More to love. All under one roof.</p>
                     <div class="sp-dots"><div></div><div style="animation-delay:.18s"></div><div style="animation-delay:.36s"></div></div>
                     <p class="sp-since">Since 1880 &nbsp;·&nbsp; Six Generations of Trust</p>
                 </div>
                 <div class="sp-cats">
-                    <span style="animation-delay:1.8s">Fashion</span><span style="animation-delay:1.87s">Ethnic Wear</span><span style="animation-delay:1.94s">Travel Gear</span><span style="animation-delay:2.01s">Cosmetics</span><span style="animation-delay:2.08s">Jewellery</span><span style="animation-delay:2.15s">Accessories</span>
+                    <span style="animation-delay:0.90s">Fashion</span><span style="animation-delay:0.97s">Ethnic Wear</span><span style="animation-delay:1.04s">Travel Gear</span><span style="animation-delay:1.11s">Cosmetics</span><span style="animation-delay:1.18s">Jewellery</span><span style="animation-delay:1.25s">Accessories</span>
                 </div>
                 <div class="sp-progress"><div><div></div></div></div>
             </div>
@@ -180,7 +181,7 @@
             <!-- HEADER -->
             <header class="sf-header" id="site-header">
                 <div class="sf-header-in">
-                    <a href="/" class="sf-logo" data-testid="nav-logo"><img alt="Askaran Binjraj" src="%PUBLIC_URL%/assets/logo-horizontal-transparent.png"></a>
+                    <a href="/" class="sf-logo" data-testid="nav-logo"><img alt="Askaran Binjraj" src="%PUBLIC_URL%/assets/logo-horizontal-transparent.webp"></a>
                     <nav class="sf-nav" aria-label="Main navigation">
                         <a href="/" aria-current="page">Home</a>
                         <div class="sf-menu-wrap" id="sf-shop-menu">
@@ -467,7 +468,7 @@
                                 <div class="sf-stat" data-testid="stat-floors"><p>4</p><p>Floors of Shopping</p></div>
                             </div>
                             <div class="sf-logo-panel">
-                                <div class="logo-chip"><img alt="Askaran Binjraj" src="%PUBLIC_URL%/assets/logo-stacked-transparent.png"></div>
+                                <div class="logo-chip"><img alt="Askaran Binjraj" src="%PUBLIC_URL%/assets/logo-stacked-transparent.webp"></div>
                                 <p>Quality. Variety. Trust.</p>
                             </div>
                         </div>
@@ -605,7 +606,7 @@
                 <div class="sf-wrap">
                     <div class="sf-footer-grid">
                         <div>
-                            <a href="/" class="f-logo"><img alt="Askaran Binjraj" loading="lazy" decoding="async" src="%PUBLIC_URL%/assets/logo-horizontal-transparent.png" data-testid="footer-logo"></a>
+                            <a href="/" class="f-logo"><img alt="Askaran Binjraj" loading="lazy" decoding="async" src="%PUBLIC_URL%/assets/logo-horizontal-transparent.webp" data-testid="footer-logo"></a>
                             <p class="f-desc">Fashion · Heritage Weaves · Travel · Beauty · Jewellery · Home</p>
                             <p class="f-motto">Find your next favourite here.</p>
                             <a href="https://shop.askaranbinjraj.com/" target="_blank" rel="noopener noreferrer" class="f-shop" data-testid="footer-shop-online">Shop Online ↗</a>   
@@ -709,6 +710,8 @@
                         var returningSplash = t.content.querySelector("#splash");
                         if (returningSplash) returningSplash.remove();
                     }
+                    // Fetch the splash logo straight away so it is ready when the splash appears.
+                    if (!introAlreadyShown) new Image().src = "%PUBLIC_URL%/assets/logo-stacked-transparent.webp";
                     var renderStorefront = function () {
                         document.body.innerHTML = "";
                         document.body.appendChild(t.content.cloneNode(true));
@@ -727,7 +730,7 @@
                         };
                         s.onerror = releaseSplash;
                         document.body.appendChild(s);
-                        window.setTimeout(releaseSplash, 5500);
+                        window.setTimeout(releaseSplash, 6000);
                     };
                     var l = document.createElement("link");
                     l.rel = "stylesheet";

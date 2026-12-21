@@ -102,6 +102,12 @@ const headFor = (page) => {
 const withHead = (head) => baseShell.replace("</head>", () => head + "</head>");
 const withBody = await createBodyRenderer(root, baseShell);
 
+// The admin pages need the plain app shell, without the homepage's own text.
+writeFileSync(
+  join(buildDir, "app.html"),
+  baseShell.replace("</head>", () => '<title>Admin | Askaran Binjraj</title><meta name="robots" content="noindex, nofollow"/></head>')
+);
+
 const paths = seo.listPublicPaths();
 const seen = new Set();
 for (const path of paths) {
@@ -111,7 +117,21 @@ for (const path of paths) {
   if (!page) throw new Error("prerender-seo: no SEO data for " + path);
   const outFile = path === "/" ? shellPath : join(buildDir, path.slice(1), "index.html");
   mkdirSync(dirname(outFile), { recursive: true });
-  writeFileSync(outFile, withBody(withHead(headFor(page)), path));
+  let html = withBody(withHead(headFor(page)), path);
+  // The homepage runs on its own small script (storefront.js), so phones
+  // do not need to download the app bundle there.
+  if (path === "/") {
+    const slim = html.replace(/<script defer="defer" src="\/static\/js\/main\.[^"]+\.js"><\/script>/, "");
+    if (slim === html) throw new Error("prerender-seo: app bundle tag not found on the homepage");
+    // Start the homepage style and splash logo alongside the other files.
+    html = slim.replace(
+      "</head>",
+      () =>
+        '<link rel="preload" as="style" href="/storefront.css"/>' +
+        '<link rel="preload" as="image" href="/assets/logo-stacked-transparent.webp" fetchpriority="high"/></head>'
+    );
+  }
+  writeFileSync(outFile, html);
 }
 
 // A real "not found" page, served with a 404 status by vercel.json.

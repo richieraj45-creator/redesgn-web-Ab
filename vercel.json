@@ -292,7 +292,7 @@
     },
     {
       "src": "^/admin(/.*)?$",
-      "dest": "/index.html"
+      "dest": "/app.html"
     },
     {
       "src": "/old-page/?$",

@@ -156,7 +156,7 @@ export default function About() {
                     Our Mission
                   </span>
                   <img
-                    src="/assets/logo-horizontal-transparent.png"
+                    src="/assets/logo-horizontal-transparent.webp"
                     alt="Askaran Binjraj"
                     className="h-9 w-auto max-w-[145px] shrink-0 object-contain"
                   />
@@ -186,7 +186,7 @@ export default function About() {
                     Our Vision
                   </span>
                   <img
-                    src="/assets/logo-horizontal-transparent.png"
+                    src="/assets/logo-horizontal-transparent.webp"
                     alt="Askaran Binjraj"
                     className="h-9 w-auto max-w-[145px] shrink-0 object-contain"
                   />

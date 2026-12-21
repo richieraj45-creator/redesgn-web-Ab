@@ -14,23 +14,35 @@
     window.setTimeout(function () {
       if (splash.parentNode) splash.parentNode.removeChild(splash);
       startAuto();
-    }, 600);
+    }, 450);
   };
   var scheduleIntroDismiss = function () {
     if (introDismissScheduled) return;
     introDismissScheduled = true;
-    var remaining = Math.max(0, 3500 - (Date.now() - introStartedAt));
+    // At least 2.2s in all, and long enough after loading for the logo to be seen.
+    var remaining = Math.max(700, 2200 - (Date.now() - introStartedAt));
     window.setTimeout(finishIntro, remaining);
   };
   if (splash) {
-    var firstHeroImage = document.querySelector("#hero .sf-slide.active img");
-    if (!firstHeroImage || firstHeroImage.complete) {
+    // Wait for the logo and the first banner, but never much longer than 3 seconds.
+    var waiting = [
+      splash.querySelector(".sp-logo img"),
+      document.querySelector("#hero .sf-slide.active img")
+    ].filter(function (img) { return img && !img.complete; });
+    var left = waiting.length;
+    var arrived = function () {
+      left -= 1;
+      if (left <= 0) scheduleIntroDismiss();
+    };
+    if (!left) {
       scheduleIntroDismiss();
     } else {
-      firstHeroImage.addEventListener("load", scheduleIntroDismiss, { once: true });
-      firstHeroImage.addEventListener("error", scheduleIntroDismiss, { once: true });
+      waiting.forEach(function (img) {
+        img.addEventListener("load", arrived, { once: true });
+        img.addEventListener("error", arrived, { once: true });
+      });
     }
-    window.setTimeout(scheduleIntroDismiss, 3500);
+    window.setTimeout(scheduleIntroDismiss, 3000);
     window.__STOREFRONT_INTRO_MANAGED__ = true;
   } else {
     document.body.classList.remove("lock");
