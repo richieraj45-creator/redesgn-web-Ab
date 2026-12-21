@@ -233,7 +233,7 @@ const HomeRedirect = () => {
   return null;
 };
 
-function AppRoutes() {
+export function AppRoutes() {
   const { pathname } = useLocation();
   const isAdminRoute = pathname.startsWith("/admin");
 

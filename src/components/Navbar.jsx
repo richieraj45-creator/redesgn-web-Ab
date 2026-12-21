@@ -58,7 +58,7 @@ const MenuLinks = ({ items, onNavigate }) =>
 export const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(() => window.scrollY > 40);
+  const [scrolled, setScrolled] = useState(() => typeof window !== "undefined" && window.scrollY > 40);
 
   const navigateFromMenu = () => {
     setMobileOpen(false);

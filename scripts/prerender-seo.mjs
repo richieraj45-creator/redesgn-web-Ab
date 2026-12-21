@@ -1,14 +1,16 @@
 // Runs after `craco build`. Writes one HTML file per public page with that
 // page's own title, description, canonical URL, social tags and structured
 // data, so search engines and link previews see the right details before
-// any JavaScript runs. Also writes 404.html and a fresh sitemap.xml.
+// any JavaScript runs. Also writes each page's text into the body (see
+// prerender-body.mjs), 404.html and a fresh sitemap.xml.
 //
-// Uses only Node built-ins. The page data lives in src/ as browser ES modules,
+// The page data lives in src/ as browser ES modules,
 // so they are copied to a temporary folder as .mjs files and imported from there.
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { createBodyRenderer } from "./prerender-body.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const buildDir = resolve(process.argv[2] || join(root, "build"));
@@ -97,7 +99,8 @@ const headFor = (page) => {
   return tags.filter(Boolean).join("");
 };
 
-const withHead = (head) => baseShell.replace("</head>", head + "</head>");
+const withHead = (head) => baseShell.replace("</head>", () => head + "</head>");
+const withBody = await createBodyRenderer(root, baseShell);
 
 const paths = seo.listPublicPaths();
 const seen = new Set();
@@ -108,13 +111,16 @@ for (const path of paths) {
   if (!page) throw new Error("prerender-seo: no SEO data for " + path);
   const outFile = path === "/" ? shellPath : join(buildDir, path.slice(1), "index.html");
   mkdirSync(dirname(outFile), { recursive: true });
-  writeFileSync(outFile, withHead(headFor(page)));
+  writeFileSync(outFile, withBody(withHead(headFor(page)), path));
 }
 
 // A real "not found" page, served with a 404 status by vercel.json.
 writeFileSync(
   join(buildDir, "404.html"),
-  withHead('<title>Page not found | Askaran Binjraj</title><meta name="robots" content="noindex, nofollow"/>')
+  withBody(
+    withHead('<title>Page not found | Askaran Binjraj</title><meta name="robots" content="noindex, nofollow"/>'),
+    "/page-not-found"
+  )
 );
 
 // Sitemap generated from the same list, so it never drifts from the routes.
