@@ -1273,3 +1273,31 @@ body.storefront section[id] { scroll-margin-top: 70px; }
 
 /* Keep the footer links clear of the floating WhatsApp button. */
 @media (max-width: 1023px) { .sf-footer-bottom { padding-bottom: 92px; } }
+
+/* ==========================================
+   Phone fixes: open menu and welcome ring
+   ========================================== */
+/* The open phone menu was see-through, so the page buttons and text showed behind it. Make it a solid panel. */
+.sf-mobile-nav { background: #FAFAF8; backdrop-filter: none; -webkit-backdrop-filter: none; border-right: 1px solid var(--border); z-index: 2; }
+.sf-mobile-nav, .sf-header.scrolled .sf-mobile-nav { height: calc(100vh - 100%); height: calc(100dvh - 100%); }
+@media (max-width: 560px) {
+  .sf-mobile-nav { width: 100%; border-right: 0; box-shadow: none; }
+}
+/* Keep the floating WhatsApp button from sitting on top of the open menu. */
+body:has(.sf-mobile-nav.open) .wa-float { visibility: hidden; opacity: 0; pointer-events: none; }
+
+/* Welcome screen on phones: ring and text share one centre, and every word sits inside the ring. */
+.sp-since .sp-sep { display: inline; }
+@media (max-width: 760px) {
+  #splash { --sp-d: min(340px, 88vw, 58dvh); }
+  #splash .sp-ring { top: 50%; left: 50%; right: auto; width: var(--sp-d); height: var(--sp-d); transform: translate(-50%, -50%); opacity: 1; }
+  #splash .sp-center { width: var(--sp-d); max-width: var(--sp-d); padding: 0; }
+  #splash .sp-logo { width: calc(var(--sp-d) * .55); margin-bottom: 10px; }
+  #splash .sp-divider { margin-bottom: 10px; }
+  #splash .sp-tagline { max-width: none; margin: 0 0 8px; font-size: clamp(.8rem, 3.5vw, .92rem); letter-spacing: .02em; }
+  #splash .sp-dots { margin-bottom: 8px; }
+  #splash .sp-since { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: none; font-size: .56rem; letter-spacing: .2em; line-height: 1.4; }
+  #splash .sp-since .sp-sep { display: none; }
+  #splash .sp-cats { bottom: max(54px, calc(env(safe-area-inset-bottom) + 46px)); width: min(100%, 290px); gap: 6px 16px; padding-inline: 0; }
+  #splash .sp-meta { display: block; }
+}
