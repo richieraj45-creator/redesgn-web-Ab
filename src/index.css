@@ -412,3 +412,17 @@ body:not(.storefront) .App footer .interior-footer-grid ul > li + li { margin-to
     outline-offset: 5px;
 }
 
+
+/* ==========================================
+   Typography polish
+   ========================================== */
+/* No single word left alone on the last line of a heading or paragraph. */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, dd, figcaption, blockquote { text-wrap: pretty; }
+/* The smallest labels were 9 to 10 px. Keep them at 11 px and stop very wide letter spacing. */
+.text-\[9px\], .text-\[10px\] { font-size: 11px !important; }
+[class*="text-[9px]"][class*="tracking-"], [class*="text-[10px]"][class*="tracking-"] { letter-spacing: .14em !important; }
+
+@media (max-width: 400px) {
+  .interior-navbar-shop-button { font-size: .625rem; letter-spacing: .04em; }
+}

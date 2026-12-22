@@ -78,7 +78,7 @@ export default function CategoryDetail() {
                   <StaggerItem key={i} className="border border-white/70 bg-white/55 backdrop-blur-lg">
                     <div className="p-6" data-testid={`category-stat-${i}`}>
                       <p className="font-serif text-xl font-medium text-brand-red">{s.value}</p>
-                      <p className="mt-1 text-xs uppercase tracking-[0.2em] text-brand-muted">{s.label}</p>
+                      <p className={s.label.length > 28 ? "mt-1 text-sm leading-relaxed tracking-normal text-brand-mid" : "mt-1 text-xs uppercase tracking-[0.2em] text-brand-muted"}>{s.label}</p>
                     </div>
                   </StaggerItem>
                 ))}

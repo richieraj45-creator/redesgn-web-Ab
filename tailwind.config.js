@@ -19,7 +19,7 @@ module.exports = {
           redDark: '#8B1512',
           ink: '#111111',
           mid: '#555048',
-          muted: '#9A9590',
+          muted: '#6F6962',
           paper: '#FAFAF8',
           alt: '#F4F0EA',
           card: '#EDE8DF',

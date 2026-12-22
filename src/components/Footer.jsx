@@ -105,25 +105,25 @@ export const Footer = () => (
 
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-muted">Find Us</p>
-          <ul className="mt-5 space-y-4 text-sm text-brand-mid">
-            <li className="flex gap-3">
+          <ul className="mt-4 space-y-1 text-sm text-brand-mid">
+            <li className="flex gap-3 py-2">
               <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-red" />
               <span>Askaran Binjraj Shopping Mall<br />{CONTACT.addressLine1}<br />{CONTACT.addressLine2}</span>
             </li>
-            <li className="flex gap-3">
-              <Phone className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-red" />
+            <li className="flex min-h-11 items-center gap-3">
+              <Phone className="h-4 w-4 flex-shrink-0 text-brand-red" />
               <span>{CONTACT.phoneMobile}</span>
             </li>
-            <li className="flex gap-3">
-              <Mail className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-red" />
+            <li className="flex min-h-11 items-center gap-3">
+              <Mail className="h-4 w-4 flex-shrink-0 text-brand-red" />
               <a href={`mailto:${CONTACT.email}`} className="link-underline hover:text-brand-red" data-testid="footer-email">{CONTACT.email}</a>
             </li>
-            <li className="flex gap-3">
-              <Clock className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-red" />
+            <li className="flex min-h-11 items-center gap-3">
+              <Clock className="h-4 w-4 flex-shrink-0 text-brand-red" />
               <span>{CONTACT.hoursDaily}</span>
             </li>
-            <li className="flex gap-3">
-              <Star className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-red" />
+            <li className="flex min-h-11 items-center gap-3">
+              <Star className="h-4 w-4 flex-shrink-0 text-brand-red" />
               <a href={CONTACT.googleReviewUrl} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-brand-red" data-testid="footer-google-review">Review us on Google</a>
             </li>
           </ul>

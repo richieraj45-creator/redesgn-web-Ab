@@ -106,7 +106,7 @@ export default function About() {
         <Reveal className="lg:col-span-5">
           <p className="eyebrow">The Journey</p>
           <h2 className="mt-4 font-serif text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-            From a family venture to a <span className="italic text-brand-red">shared Destination.</span>
+            From a family venture to a <span className="italic text-brand-red">shared destination.</span>
           </h2>
         </Reveal>
         <Reveal delay={0.1} className="space-y-5 lg:col-span-7">
@@ -157,8 +157,8 @@ export default function About() {
 
                 <div className="mb-6 h-px w-16 bg-brand-red/60" />
 
-                <p className="font-serif text-xl leading-relaxed !text-[#171717] sm:text-2xl">
-                  Our Mission is to redefine the retail Shopping experience by
+                <p className="font-serif text-lg leading-[1.7] !text-[#171717] sm:text-2xl">
+                  Our mission is to redefine the retail shopping experience by
                   offering high-quality products with focus on variety and
                   affordability. We aim to become the preferred shopping
                   destination for all our customers' lifestyle needs, setting
@@ -187,13 +187,13 @@ export default function About() {
 
                 <div className="mb-6 h-px w-16 bg-brand-red/60" />
 
-                <p className="font-serif text-xl leading-relaxed !text-[#171717] sm:text-2xl">
+                <p className="font-serif text-lg leading-[1.7] !text-[#171717] sm:text-2xl">
                   To empower our customers to live better lives by providing
                   exceptional fashion &amp; lifestyle products, outstanding
                   service, and memorable experiences. We strive to foster a
                   culture of inclusivity, innovation, and integrity within our
                   team, while also contributing positively to the communities
-                  we serve. Our aim is to set new bench marks within the
+                  we serve. Our aim is to set new benchmarks within the
                   industry, build lasting relationships, and make a meaningful
                   impact every day.
                 </p>
@@ -399,7 +399,7 @@ export default function About() {
             <h2 className="mt-4 font-serif text-3xl font-medium tracking-tight sm:text-4xl lg:text-5xl">Don’t take our word for it.</h2>
             <p className="mt-4 text-base leading-relaxed text-brand-mid">These are the real numbers from our Google listing. Open the reviews, read them and judge for yourself.</p>
           </Reveal>
-          <Stagger className="grid gap-4 lg:grid-cols-12">
+          <Stagger className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-12">
             <StaggerItem className="lg:col-span-5">
               <GoogleRatingCard />
             </StaggerItem>

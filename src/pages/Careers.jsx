@@ -11,13 +11,13 @@ const DEPARTMENTS = [
     icon: Store,
     name: "Store Operations & Retail",
     intro: "Create a welcoming, thoughtful experience for every person who visits us.",
-    roles: ["Store Manager", "Assistant Store Manager", "Floor Manager", "Team Lead- Sales", "Senior Sales Executive", "Sales Executive"],
+    roles: ["Store Manager", "Assistant Store Manager", "Floor Manager", "Team Lead - Sales", "Senior Sales Executive", "Sales Executive"],
   },
   {
     icon: Monitor,
     name: "Digital & E-Commerce",
     intro: "Build the next chapter of our digital storefront and customer experience.",
-    roles: ["Manager - E Commerce", "Executive - E- Commerce", "Freelancer - Digital Marketing"],
+    roles: ["Manager - E-Commerce", "Executive - E-Commerce", "Freelancer - Digital Marketing"],
   },
   {
     icon: Users,
@@ -143,7 +143,7 @@ export default function Careers() {
     window.location.href = `mailto:${CONTACT.careersEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
-  const fieldClass = "mt-2 w-full min-h-12 border border-brand-borderMid bg-brand-paper px-4 py-3 text-base text-brand-ink outline-none transition-colors placeholder:text-brand-muted focus:border-brand-red";
+  const fieldClass = "mt-2 w-full min-h-12 border border-brand-borderMid bg-brand-paper px-4 py-3 text-base font-normal normal-case tracking-normal text-brand-ink outline-none transition-colors placeholder:text-brand-muted focus:border-brand-red";
 
   return (
     <main className="min-h-screen bg-brand-paper" data-testid="careers-page">
@@ -176,7 +176,7 @@ export default function Careers() {
       <section id="career-departments" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24 lg:px-12">
         <Reveal className="mb-10 max-w-2xl">
           <p className="eyebrow">Find your place</p>
-          <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-brand-ink sm:text-4xl">Bring your Strengths. Find your next Step.</h2>
+          <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-brand-ink sm:text-4xl">Bring your strengths. Find your next step.</h2>
           <p className="mt-4 text-sm leading-relaxed text-brand-mid sm:text-base">Explore the teams and choose a role to begin your application.</p>
         </Reveal>
 
@@ -244,7 +244,7 @@ export default function Careers() {
             <label className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-ink md:col-span-2">
               Attach your CV <span className="text-brand-red">*</span>
               <input
-                className={`${fieldClass} cursor-pointer file:mr-3 file:border-0 file:bg-brand-ink file:px-3 file:py-2 file:text-xs file:font-semibold file:uppercase file:tracking-[0.1em] file:text-white`}
+                className={`${fieldClass} cursor-pointer file:mr-3 file:border-0 file:bg-brand-ink file:px-3 file:py-2 file:text-xs file:font-semibold file:uppercase file:tracking-[0.1em] file:text-white file:cursor-pointer`}
                 type="file"
                 name="cv"
                 accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"

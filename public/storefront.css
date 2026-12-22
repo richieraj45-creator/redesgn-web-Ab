@@ -9,7 +9,7 @@
   --alt: #F4F0EA;
   --border: #E5E0D8;
   --border-mid: #CBC6BE;
-  --muted: #9A9590;
+  --muted: #6F6962;
   --mid: #6B6560;
   --navlink: #5A5550;
   --serif: "Playfair Display", serif;
@@ -1300,4 +1300,27 @@ body:has(.sf-mobile-nav.open) .wa-float { visibility: hidden; opacity: 0; pointe
   #splash .sp-since .sp-sep { display: none; }
   #splash .sp-cats { bottom: max(54px, calc(env(safe-area-inset-bottom) + 46px)); width: min(100%, 290px); gap: 6px 16px; padding-inline: 0; }
   #splash .sp-meta { display: block; }
+}
+
+/* ==========================================
+   Typography polish (home page; the hero banner is left exactly as it was)
+   ========================================== */
+body.storefront :is(h1, h2, h3, h4) { text-wrap: balance; }
+body.storefront :is(p, li) { text-wrap: pretty; }
+body.storefront .sf-hero :is(h1, h2, h3, h4, p, li) { text-wrap: wrap; }
+/* Small tags and badges were 9 px. */
+.sf-badge, .sf-job .job-tag, .sf-post .post-tag { font-size: .66rem; }
+/* Header Shop Online button on phones: 9 px was too small to read. */
+@media (max-width: 400px) {
+  .sf-header .sf-shop-btn, .sf-header.scrolled .sf-shop-btn { font-size: .625rem; letter-spacing: .04em; }
+}
+
+/* Heritage block: let the two columns shrink on very narrow phones (320 px) and make the stat labels readable. */
+.sf-two-col > * { min-width: 0; }
+.sf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sf-stat p + p { color: rgba(250, 250, 248, .66); }
+@media (max-width: 400px) {
+  .sf-stat { padding: 22px 10px; }
+  .sf-stat p { font-size: 2.7rem; }
+  .sf-stat p + p { letter-spacing: .12em; }
 }
