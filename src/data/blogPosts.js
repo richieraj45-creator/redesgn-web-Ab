@@ -5,8 +5,8 @@ export const BLOG_POSTS = [
     title: "Magh Bihu shopping in Dhekiajuli: what to buy and where to find it",
     category: "Festive Guide",
     date: "December 2026",
-    image: "/assets/blogs/magh-bihu-shopping.webp",
-    imageAlt: "Assam silk sarees and traditional wear for Magh Bihu at Askaran Binjraj",
+    image: "/assets/blogs/magh-bihu-mall-exterior.webp",
+    imageAlt: "Askaran Binjraj shopping mall in Dhekiajuli, lit up in the evening",
     excerpt: "A floor-by-floor guide to Magh Bihu shopping for women, men, children and the home, all in one visit.",
     intro: "Magh Bihu, Assam’s harvest festival in mid-January, brings family meals, the meji fire and new clothes. Here is how to cover everyone in one visit to Askaran Binjraj.",
     sections: [
